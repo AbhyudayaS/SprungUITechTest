@@ -83,7 +83,7 @@ void UCharacterScreenController::RefreshFilter()
 	}
 
 	// Activate the first card
-	if (!bHasInitialized)
+	if (!bHasInitialized && FilteredCharacters.Num() > 0)
 	{		
 		SelectedId       = FilteredCharacters[0].CharacterId;
 		bHasInitialized  = true;
@@ -126,7 +126,8 @@ void UCharacterScreenController::RebuildGrid()
         Card->SetCharacterData(CharData, ClassIcon);
         Card->SetSelected(CharData.CharacterId == SelectedId);
         Card->SetVisibility(ESlateVisibility::Visible);
-    	CharacterWrapBox->AddChild(Card);        
+    	CharacterWrapBox->AddChild(Card);
+    	Card->CardAction();
         ActiveCards.Add(Card);
         CharacterIdToCard.Add(CharData.CharacterId, Card);
     }

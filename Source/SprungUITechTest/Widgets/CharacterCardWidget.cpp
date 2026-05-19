@@ -74,7 +74,10 @@ void UCharacterCardWidget::SetSelected(bool bInSelected)
 	BP_OnSelectedChanged(bInSelected);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+void UCharacterCardWidget::CardAction()
+{
+	BP_OnCardAction();
+}
 
 void UCharacterCardWidget::HandleClicked()
 {

@@ -26,7 +26,7 @@ public:
  
 	void SetCharacterData(const FCharacterData& InData, TSoftObjectPtr<UTexture2D> InClassIcon);
 	void SetSelected(bool bInSelected);
- 
+	void CardAction();
 	FOnCharacterCardClicked OnCharacterCardClicked;
 protected:
  
@@ -41,7 +41,10 @@ protected:
  
 	UFUNCTION(BlueprintImplementableEvent, Category = "Card|State")
 	void BP_OnUnhovered();
- 
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "Card|State")
+	void BP_OnCardAction();
+	
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> SelectButton;
  
